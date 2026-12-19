@@ -5,11 +5,12 @@
 //   alipay.antmember.forest.h5.collectEnergy       收能量
 //   alipay.antmember.forest.h5.queryEnergyRanking  好友排行（仅开启好友开关时）
 // 注意：支付宝网关带签名/风控，Cookie 重放可能被拒；失败时看 Surge 脚本日志。
-// 只收自己的能量；好友开关默认关闭（模块 argument 里 collectFriends=1 开启，风险自负）。
+// 定时：早上 7:00、晚上 22:00（模块 cron 控制）。
+// 收自己 + 好友可收能量，好友收取默认开启（模块 argument 里 collectFriends=0 可关闭，风险自负）。
 
 const STORE_KEY = "antforest_credential_v1";
 const GATEWAY = "https://mobilegw.alipay.com/mgw.htm";
-const COLLECT_FRIENDS = /(?:^|&)collectFriends=1(?:&|$)/.test(
+const COLLECT_FRIENDS = !/(?:^|&)collectFriends=0(?:&|$)/.test(
   typeof $argument === "string" ? $argument : ""
 );
 const FRIEND_LIMIT = 20; // 开启好友时单次最多处理的好友数，避免高频请求
