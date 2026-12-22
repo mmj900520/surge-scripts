@@ -1,0 +1,10 @@
+#!name=Surge MCP Server (Local Only)
+#!desc=Enable the Surge iOS 6 MCP endpoint on 127.0.0.1:6171 for MCP apps on this iPhone only. IMPORTANT: set api_key to your own long random key before enabling. The key grants full control of Surge.
+#!arguments=api_key:CHANGE_ME_TO_A_LONG_RANDOM_KEY
+#!arguments-desc=api_key is the HTTP API / MCP key. Replace the default with a long random string of your own before enabling this module. Never share it.
+
+[General]
+http-api = {{{api_key}}}@127.0.0.1:6171
+http-api-mcp = true
+http-api-tls = false
+http-api-web-dashboard = false

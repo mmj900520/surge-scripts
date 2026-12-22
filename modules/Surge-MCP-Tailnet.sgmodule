@@ -1,0 +1,7 @@
+#!name=Surge MCP Tailnet 入站
+#!desc=只允许 Muse 的 Tailscale 节点访问本机 Surge MCP 端口 6171，其他 tailnet 节点拒绝
+#!category=Muse
+
+[Rule]
+AND,((SRC-IP,100.92.87.20),(DEST-PORT,6171)),DIRECT
+AND,((SRC-IP-CIDR,100.64.0.0/10),(DEST-PORT,6171)),REJECT

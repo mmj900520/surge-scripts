@@ -1,0 +1,9 @@
+#!name=本机开发服务回环
+#!desc=Reflect 10.7.0.1 back to this device for iPadn native install and on-device developer tools.
+
+[General]
+ipv6-vif = disabled
+tun-included-routes = %INSERT% 10.7.0.1/32
+
+[IP Rewrite]
+10.7.0.1 = reflect
