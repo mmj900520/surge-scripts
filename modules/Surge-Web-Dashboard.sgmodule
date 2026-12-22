@@ -1,0 +1,6 @@
+#!name=Surge Web 面板
+#!desc=打开 Surge 自带 Web Dashboard（浏览器控制台），与现有 HTTP API / MCP 共用 6171 端口，访问需带 api_key。启用顺序请放在 MCP 模块之后。
+#!category=Muse
+
+[General]
+http-api-web-dashboard = true
