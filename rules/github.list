@@ -1,0 +1,10 @@
+# GitHub 规则集
+# 用法: RULE-SET,https://raw.githubusercontent.com/mmj900520/surge-scripts/main/rules/github.list,兜底策略
+DOMAIN-SUFFIX,github.com
+DOMAIN-SUFFIX,github.io
+DOMAIN-SUFFIX,githubassets.com
+DOMAIN-SUFFIX,githubusercontent.com
+DOMAIN-SUFFIX,ghcr.io
+DOMAIN-SUFFIX,github.dev
+DOMAIN-SUFFIX,githubcopilot.com
+DOMAIN-SUFFIX,copilot-proxy.githubusercontent.com
