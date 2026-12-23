@@ -89,7 +89,7 @@ head.addSpacer(); txt(head, "Surge ›", 10, C.accent);
 w.addSpacer(6);
 const bar = card(w);
 const barRow = bar.addStack();
-for (const [label, val] of [["⬇ 累计下载", fmtBytes(down)], ["⬆ 累计上传", fmtBytes(up)], ["🔗 活跃请求", String(active)], ["模式", status.mode === "rule" ? "规则" : "-"], ["🌐 出口", ip.country || "--"]]) {
+for (const [label, val] of [["⬇ 累计下载", fmtBytes(down)], ["⬆ 累计上传", fmtBytes(up)], ["🌐 请求总数", String(seen.size)], ["🔗 活跃请求", String(active)], ["⏱ 运行", status.uptime ? Math.floor(status.uptime/3600) + "h" + Math.floor(status.uptime%3600/60) + "m" : "-"]]) {
   const col = barRow.addStack(); col.layoutVertically();
   txt(col, label, 8, C.sub); txt(col, val, 12, C.text, true);
   barRow.addSpacer();
@@ -108,7 +108,7 @@ txt(rc, String(score), 22, score >= 65 ? C.ok : C.warn, true);
 txt(rc, "IP 纯净度", 8, C.sub);
 mid.addSpacer(6);
 const right = card(mid);
-left.size = new Size(185, 0); right.size = new Size(135, 0);
+left.size = new Size(162, 62); right.size = new Size(162, 62);
 txt(right, "出口节点", 10, C.sub, true);
 txt(right, `⚡ ${ping.ms} ms`, 16, C.text, true);
 txt(right, `上次 ${hhmm}`, 8, C.sub);
