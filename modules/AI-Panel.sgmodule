@@ -1,0 +1,9 @@
+#!name=AI 节点检测面板
+#!desc=显示当前出口 IP、纯净度、延迟，以及 ChatGPT/Claude/Gemini/Muse 可用性
+#!category=面板
+
+[Script]
+AI节点检测 = type=generic, timeout=15, script-path=https://raw.githubusercontent.com/mmj900520/surge-scripts/main/scripts/ai-panel.js, argument=
+
+[Panel]
+AI节点检测 = script-name=AI节点检测, update-interval=300
