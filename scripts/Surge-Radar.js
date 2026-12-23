@@ -68,7 +68,7 @@ const hhmm = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes
 
 const w = new ListWidget();
 w.backgroundColor = new Color("#f2f5fb");
-w.setPadding(12, 12, 12, 12);
+w.setPadding(10, 10, 10, 10);
 const C = {text: new Color("#16203a"), sub: new Color("#8a94a6"), card: new Color("#ffffff"), ok: new Color("#0a8a4a"), warn: new Color("#d97706"), accent: new Color("#4f46e5")};
 function txt(stack, s, size, color, bold) {
   const t = stack.addText(s);
@@ -78,68 +78,68 @@ function txt(stack, s, size, color, bold) {
 }
 function card(parent) {
   const s = parent.addStack();
-  s.backgroundColor = C.card; s.cornerRadius = 16; s.setPadding(9, 11, 9, 11);
+  s.backgroundColor = C.card; s.cornerRadius = 16; s.setPadding(7, 9, 7, 9);
   s.layoutVertically();
   return s;
 }
 const head = w.addStack(); head.centerAlignContent();
-txt(head, "〰 Surge 网络诊断雷达", 16, C.text, true);
-head.addSpacer(6); txt(head, hhmm, 12, C.accent, true);
-head.addSpacer(); txt(head, "Surge ›", 12, C.accent);
-w.addSpacer(8);
+txt(head, "〰 Surge 网络诊断雷达", 14, C.text, true);
+head.addSpacer(6); txt(head, hhmm, 10, C.accent, true);
+head.addSpacer(); txt(head, "Surge ›", 10, C.accent);
+w.addSpacer(6);
 const bar = card(w);
 const barRow = bar.addStack();
 for (const [label, val] of [["⬇ 累计下载", fmtBytes(down)], ["⬆ 累计上传", fmtBytes(up)], ["🔗 活跃请求", String(active)], ["模式", status.mode === "rule" ? "规则" : "-"], ["🌐 出口", ip.country || "--"]]) {
   const col = barRow.addStack(); col.layoutVertically();
-  txt(col, label, 10, C.sub); txt(col, val, 14, C.text, true);
+  txt(col, label, 8, C.sub); txt(col, val, 12, C.text, true);
   barRow.addSpacer();
 }
-w.addSpacer(8);
+w.addSpacer(6);
 const mid = w.addStack();
 const left = card(mid);
-txt(left, "出口 · IPQuery", 12, C.accent, true);
+txt(left, "出口 · IPQuery", 10, C.accent, true);
 const lr = left.addStack();
 const lc = lr.addStack(); lc.layoutVertically();
-txt(lc, `${ip.country || "--"} ${ip.city || ""}`, 16, C.text, true);
-txt(lc, purity, 11, C.sub);
+txt(lc, `${ip.country || "--"} ${ip.city || ""}`, 14, C.text, true);
+txt(lc, purity, 9, C.sub);
 lr.addSpacer();
 const rc = lr.addStack(); rc.layoutVertically();
 txt(rc, String(score), 22, score >= 65 ? C.ok : C.warn, true);
-txt(rc, "IP 纯净度", 9, C.sub);
+txt(rc, "IP 纯净度", 8, C.sub);
 mid.addSpacer(8);
 const right = card(mid);
-txt(right, "出口节点", 12, C.sub, true);
-txt(right, `⚡ ${ping.ms} ms`, 18, C.text, true);
-txt(right, `上次 ${hhmm}`, 10, C.sub);
-w.addSpacer(8);
+txt(right, "出口节点", 10, C.sub, true);
+txt(right, `⚡ ${ping.ms} ms`, 16, C.text, true);
+txt(right, `上次 ${hhmm}`, 8, C.sub);
+w.addSpacer(6);
 // 三列服务
 const cols = w.addStack();
 services.forEach(([group, items], gi) => {
   const okCount = items.filter(([n]) => results[n].status >= 200 && results[n].status < 400).length;
   const box = card(cols);
   const gh = box.addStack();
-  txt(gh, group, 12, C.text, true); gh.addSpacer();
-  txt(gh, `${okCount}/${items.length}`, 11, C.accent, true);
-  box.addSpacer(6);
+  txt(gh, group, 10, C.text, true); gh.addSpacer();
+  txt(gh, `${okCount}/${items.length}`, 9, C.accent, true);
+  box.addSpacer(4);
   for (const [name] of items) {
     const r = results[name];
     const ok = r.status >= 200 && r.status < 400;
     const row = box.addStack();
-    txt(row, "●", 9, ok ? C.ok : C.warn);
+    txt(row, "●", 8, ok ? C.ok : C.warn);
     row.addSpacer(4);
-    txt(row, name, 12, C.text);
+    txt(row, name, 10, C.text);
     row.addSpacer();
     txt(row, ok ? "OK" : String(r.status || "✕"), 11, ok ? C.ok : C.warn, true);
-    box.addSpacer(5);
+    box.addSpacer(3);
   }
   if (gi < services.length - 1) cols.addSpacer(8);
 });
-w.addSpacer(8);
+w.addSpacer(6);
 const foot = card(w);
 const fr = foot.addStack();
 for (const [label, val, color] of [["ASN", (ip.org || "").split(" ")[0] || "-", C.accent], ["IP 属性", purity, C.text], ["纯净评分", `${score} 分`, score >= 65 ? C.ok : C.warn], ["估算风险", score >= 85 ? "低风险" : score >= 65 ? "中风险" : "高风险", score >= 65 ? C.ok : C.warn], ["IP 检测", hhmm, C.accent]]) {
   const col = fr.addStack(); col.layoutVertically();
-  txt(col, label, 10, C.sub); txt(col, val, 13, color, true);
+  txt(col, label, 8, C.sub); txt(col, val, 11, color, true);
   fr.addSpacer();
 }
 w.refreshAfterDate = new Date(Date.now() + 15 * 60 * 1000);
