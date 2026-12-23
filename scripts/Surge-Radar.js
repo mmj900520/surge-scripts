@@ -50,7 +50,7 @@ const purity = risk.hosting ? "商业机房" : risk.proxy ? "代理/VPN" : risk.
 const services = [
   ["✨ AI · 模型", [["小浣熊", "https://www.xiaohuanxiong.com/"], ["DeepSeek", "https://chat.deepseek.com/"], ["智谱", "https://chatglm.cn/"], ["ChatGPT", "https://chatgpt.com/"], ["Claude", "https://claude.ai/"], ["Gemini", "https://gemini.google.com/"]]],
   ["▶ 影音 · 社交", [["YouTube", "https://www.youtube.com/"], ["小红书", "https://www.xiaohongshu.com/"], ["X", "https://x.com/"], ["Telegram", "https://telegram.org/"], ["Spotify", "https://open.spotify.com/"], ["TikTok", "https://www.tiktok.com/"]]],
-  ["🔧 常用 · 工具", [["GitHub", "https://github.com/"], ["京东", "https://www.jd.com/"], ["微博", "https://weibo.com/"], ["Notion", "https://www.notion.so/"], ["Cloudflare", "https://www.cloudflare.com/"], ["Muse", "https://muse.ai/"]]],
+  ["🔧 常用工具", [["GitHub", "https://github.com/"], ["京东", "https://www.jd.com/"], ["微博", "https://weibo.com/"], ["Notion", "https://www.notion.so/"], ["Cloudflare", "https://www.cloudflare.com/"], ["Muse", "https://muse.ai/"]]],
 ];
 const results = {};
 await Promise.all(services.flatMap(([, items]) => items.map(async ([name, url]) => { results[name] = await http(url); })));
@@ -106,7 +106,7 @@ lr.addSpacer();
 const rc = lr.addStack(); rc.layoutVertically();
 txt(rc, String(score), 22, score >= 65 ? C.ok : C.warn, true);
 txt(rc, "IP 纯净度", 8, C.sub);
-mid.addSpacer(8);
+mid.addSpacer(6); left.size = new Size(185, 0); right.size = new Size(135, 0);
 const right = card(mid);
 txt(right, "出口节点", 10, C.sub, true);
 txt(right, `⚡ ${ping.ms} ms`, 16, C.text, true);
@@ -130,7 +130,7 @@ services.forEach(([group, items], gi) => {
     txt(row, name, 10, C.text);
     row.addSpacer();
     txt(row, ok ? "OK" : String(r.status || "✕"), 11, ok ? C.ok : C.warn, true);
-    box.addSpacer(3);
+    box.addSpacer(5);
   }
   if (gi < services.length - 1) cols.addSpacer(8);
 });
