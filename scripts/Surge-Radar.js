@@ -50,7 +50,7 @@ const purity = risk.hosting ? "商业机房" : risk.proxy ? "代理/VPN" : risk.
 const services = [
   ["AI 服务", [["ChatGPT", "https://chatgpt.com/"], ["Claude", "https://claude.ai/"], ["Gemini", "https://gemini.google.com/"], ["Muse", "https://muse.ai/"], ["DeepSeek", "https://chat.deepseek.com/"], ["Grok", "https://grok.com/"]]],
   ["影音社交", [["YouTube", "https://www.youtube.com/"], ["Netflix", "https://www.netflix.com/"], ["Spotify", "https://open.spotify.com/"], ["TikTok", "https://www.tiktok.com/"], ["Telegram", "https://telegram.org/"], ["X", "https://x.com/"]]],
-  ["常用工具", [["GitHub", "https://github.com/"], ["Google", "https://www.google.com/"], ["Notion", "https://www.notion.so/"], ["Cloudflare", "https://www.cloudflare.com/"], ["京东", "https://www.jd.com/"], ["微博", "https://weibo.com/"]]],
+  ["常用工具", [["GitHub", "https://github.com/"], ["Google", "https://www.google.com/"], ["Telegram", "https://telegram.org/"]]],
 ];
 const results = {};
 await Promise.all(services.flatMap(([, items]) => items.map(async ([name, url]) => { results[name] = await http(url); })));
@@ -67,77 +67,72 @@ const now = new Date();
 const hhmm = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
 
 const w = new ListWidget();
-w.backgroundColor = new Color("#f4f6fb");
-w.setPadding(14, 14, 14, 14);
-const C = {text: new Color("#1a2333"), sub: new Color("#7a8699"), card: new Color("#ffffff"), ok: new Color("#0a8a4a"), warn: new Color("#c46a00"), bad: new Color("#d92d20"), accent: new Color("#5e5ce6")};
+const grad = new LinearGradient();
+grad.colors = [new Color("#eef2ff"), new Color("#f7f9ff")];
+grad.locations = [0, 1];
+w.backgroundGradient = grad;
+w.setPadding(12, 12, 12, 12);
+const C = {text: new Color("#141c2e"), sub: new Color("#8a94a6"), card: new Color("#ffffff"), ok: new Color("#0a8a4a"), warn: new Color("#d97706"), accent: new Color("#4f46e5")};
 function txt(stack, s, size, color, bold) {
   const t = stack.addText(s);
   t.font = bold ? Font.boldSystemFont(size) : Font.systemFont(size);
   t.textColor = color || C.text;
+  t.lineLimit = 1;
   return t;
 }
 function card(parent) {
   const s = parent.addStack();
-  s.backgroundColor = C.card; s.cornerRadius = 14; s.setPadding(10, 12, 10, 12);
+  s.backgroundColor = C.card; s.cornerRadius = 16; s.setPadding(8, 11, 8, 11);
   s.layoutVertically();
   return s;
 }
-
-// 标题
 const head = w.addStack(); head.centerAlignContent();
-txt(head, "📡 Surge Radar", 17, C.text, true);
+txt(head, "〰 Surge Radar", 16, C.text, true);
 head.addSpacer();
-txt(head, `更新 ${hhmm}`, 12, C.sub);
-w.addSpacer(10);
-
-// 流量条
+txt(head, `● 更新 ${hhmm}`, 11, C.sub);
+w.addSpacer(8);
 const bar = card(w);
 const barRow = bar.addStack();
-for (const [label, val] of [["累计下载", fmtBytes(down)], ["累计上传", fmtBytes(up)], ["活跃请求", String(active)], ["模式", status.mode === "rule" ? "规则" : (status.mode || "-")]]) {
+for (const [label, val] of [["⬇ 下载", fmtBytes(down)], ["⬆ 上传", fmtBytes(up)], ["🔗 活跃", String(active)], ["模式", status.mode === "rule" ? "规则判定" : (status.mode || "-")]]) {
   const col = barRow.addStack(); col.layoutVertically();
-  txt(col, label, 11, C.sub); txt(col, val, 16, C.text, true);
+  txt(col, label, 10, C.sub); txt(col, val, 14, C.text, true);
   barRow.addSpacer();
 }
-w.addSpacer(10);
-
-// 出口 + 延迟
+w.addSpacer(8);
 const mid = w.addStack();
 const left = card(mid);
-txt(left, "出口 IP", 11, C.sub);
-txt(left, `${ip.country || "--"} ${ip.city || ""}`, 18, C.text, true);
-txt(left, `${ip.ip || "未知"} · ${purity}`, 11, C.sub);
-txt(left, `纯净度 ${score}/100 ${score >= 85 ? "🟢" : score >= 65 ? "🟡" : "🟠"}`, 13, score >= 65 ? C.ok : C.warn, true);
-mid.addSpacer(10);
+txt(left, "出口 · IPQuery", 11, C.accent, true);
+txt(left, `${ip.country || "--"} ${ip.city || ""}`, 17, C.text, true);
+txt(left, `${purity} · 纯净度 ${score}`, 12, score >= 65 ? C.ok : C.warn, true);
+mid.addSpacer(8);
 const right = card(mid);
 txt(right, "当前延迟", 11, C.sub);
-txt(right, `⚡ ${ping.ms} ms`, 18, C.text, true);
-txt(right, `ASN ${(ip.org || "").split(" ")[0] || "-"}`, 11, C.sub);
-txt(right, (ip.org || "").replace(/^AS\d+\s*/, ""), 11, C.sub);
-w.addSpacer(10);
-
-// 服务检测
+txt(right, `⚡ ${ping.ms} ms`, 17, C.text, true);
+txt(right, `${(ip.org || "").split(" ")[0]} ${(ip.org || "").replace(/^AS\d+\s*/, "").slice(0, 18)}`, 10, C.sub);
+w.addSpacer(8);
 for (const [group, items] of services) {
   const okCount = items.filter(([n]) => results[n].status >= 200 && results[n].status < 400).length;
   const box = card(w);
   const gh = box.addStack();
   txt(gh, group, 13, C.text, true); gh.addSpacer();
-  txt(gh, `${okCount}/${items.length}`, 12, C.accent, true);
-  box.addSpacer(6);
+  txt(gh, `${okCount}/${items.length} 可用`, 11, C.accent, true);
+  box.addSpacer(5);
   for (let i = 0; i < items.length; i += 3) {
     const row = box.addStack();
     for (const [name] of items.slice(i, i + 3)) {
       const r = results[name];
       const ok = r.status >= 200 && r.status < 400;
-      const cell = row.addStack(); cell.layoutVertically();
-      txt(cell, name, 12, C.text, true);
-      txt(cell, ok ? `OK ${r.ms}ms` : (r.status ? String(r.status) : "不通"), 11, ok ? C.ok : C.warn);
-      row.addSpacer();
+      const pill = row.addStack(); pill.layoutVertically();
+      pill.backgroundColor = new Color(ok ? "#eefbf3" : "#fff7ed");
+      pill.cornerRadius = 10; pill.setPadding(4, 8, 4, 8);
+      txt(pill, name, 12, C.text, true);
+      txt(pill, ok ? `OK · ${r.ms}ms` : (r.status ? `${r.status} 受限` : "不通"), 10, ok ? C.ok : C.warn, true);
+      row.addSpacer(6);
     }
-    if (i + 3 < items.length) box.addSpacer(6);
+    if (i + 3 < items.length) box.addSpacer(5);
   }
-  w.addSpacer(10);
+  w.addSpacer(8);
 }
-
 w.refreshAfterDate = new Date(Date.now() + 15 * 60 * 1000);
 if (config.runsInWidget) Script.setWidget(w); else await w.presentLarge();
 Script.complete();
