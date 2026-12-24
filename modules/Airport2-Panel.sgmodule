@@ -1,0 +1,9 @@
+#!name=机场二节点面板
+#!desc=显示机场二各地区节点数、兜底/电报指向、出口 IP、纯净度与延迟（代理页顶部）
+#!category=面板
+
+[Script]
+机场二面板 = type=generic, timeout=15, script-path=https://raw.githubusercontent.com/mmj900520/surge-scripts/main/scripts/airport2-panel.js, argument=
+
+[Panel]
+机场二面板 = script-name=机场二面板, update-interval=300
