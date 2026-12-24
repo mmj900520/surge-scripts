@@ -48,7 +48,12 @@ function groups() {
     } catch (e) {}
   }
   const scoreText = score === null ? '未知' : `${score}/100 ${score >= 85 ? '🟢干净' : score >= 65 ? '🟡一般' : score >= 40 ? '🟠风险' : '🔴高风险'}`;
+  const trafficEntry = (Array.isArray(g['机场二']) ? g['机场二'] : [])
+    .map(o => typeof o === 'string' ? o : (o && o.name) || '')
+    .find(n => /流量/.test(n));
+  const trafficText = trafficEntry ? trafficEntry.replace(/^机场二-/, '') : '';
   const lines = [
+    ...(trafficText ? [`📊 剩余${trafficText}`] : []),
     `🇭🇰香港 ${cnt('香港节点')}  🇯🇵日本 ${cnt('日本节点')}  🇺🇸美国 ${cnt('美国节点')}`,
     `🇸🇬新加坡 ${cnt('新加坡节点')}  🇹🇼台湾 ${cnt('台湾节点')}  🇩🇪德国 ${cnt('德国节点')}`,
     `🇬🇧英国 ${cnt('英国节点')}  🇸🇪瑞典 ${cnt('瑞典节点')}  🇲🇴澳门 ${cnt('澳门节点')}  🇹🇭泰国 ${cnt('泰国节点')}`,
